@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Remove duplicates and rows with missing data, then split events by date.
+"""Remove duplicates, missing data, long sessions and unknown titles, then split.
 
 Usage: python clean_and_split.py CATALOG.csv EVENTS.csv [-o OUTPUT_FOLDER]
 Requires pandas. A blank secondary_genre is allowed (no second genre).
@@ -11,6 +11,7 @@ import pandas as pd
 
 CUTOFF = "2026-11-10"  # events on or after this date go to the holdout file
 OPTIONAL = {"secondary_genre"}
+MAX_WATCH_SECONDS = 3600  # longer events are treated as logging errors
 
 
 def clean(path, id_col, date_col):
@@ -38,14 +39,18 @@ def main():
 
     titles = clean(a.catalog, "title_id", "release_date")
     events = clean(a.events, "event_id", "event_datetime")
+    seconds = pd.to_numeric(events["watch_seconds"], errors="coerce")
+    valid = seconds.between(0, MAX_WATCH_SECONDS)
+    known = events["title_id"].isin(titles["title_id"])
+    print(f"removed {(~valid).sum()} events with invalid or over-limit watch time, "
+          f"then {(valid & ~known).sum()} with no title in the cleaned catalog")
+    events = events[valid & known]
     early = pd.to_datetime(events["event_datetime"]) < CUTOFF
 
     titles.to_csv(a.out / "title_catalog_cleaned.csv", index=False)
     events[early].to_csv(a.out / "events_training.csv", index=False)
     events[~early].to_csv(a.out / "events_holdout.csv", index=False)
     print(f"training: {early.sum()}  holdout: {(~early).sum()}")
-    print("events with no title in cleaned catalog:",
-          (~events["title_id"].isin(titles["title_id"])).sum())
 
 
 if __name__ == "__main__":

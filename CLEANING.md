@@ -6,3 +6,5 @@ Earlier steps: `clean_data.py` (first, less strict cleaning) and `split_titles.p
 
 Duplicates and rows with missing values are removed (blank secondary_genre is allowed).
 Events before 2026-11-10 are training; on or after are holdout.
+
+clean_and_split.py also removes events with watch_seconds over 3600 and events whose title_id is not in the cleaned catalog.
