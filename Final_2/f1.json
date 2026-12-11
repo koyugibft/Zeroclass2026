@@ -1,0 +1,66 @@
+{
+  "user_id": "M-10042",
+  "recommendations": [
+    {
+      "title_id": "TT-0017",
+      "title_name": "The Grey Hour",
+      "primary_genre": "Drama",
+      "score": 0.48457635770968266
+    },
+    {
+      "title_id": "TT-0290",
+      "title_name": "The Lantern Spool",
+      "primary_genre": "Drama",
+      "score": 0.45108523012045987
+    },
+    {
+      "title_id": "TT-0023",
+      "title_name": "Border Bread",
+      "primary_genre": "Drama",
+      "score": 0.44949611276616114
+    },
+    {
+      "title_id": "TT-0007",
+      "title_name": "Second Winter",
+      "primary_genre": "Drama",
+      "score": 0.43489286546625827
+    },
+    {
+      "title_id": "TT-0015",
+      "title_name": "Pale Summer",
+      "primary_genre": "Drama",
+      "score": 0.42342021111493744
+    },
+    {
+      "title_id": "TT-0009",
+      "title_name": "The Ferryman's Daughter",
+      "primary_genre": "Drama",
+      "score": 0.4171150330088653
+    },
+    {
+      "title_id": "TT-0016",
+      "title_name": "Stolen Sundays",
+      "primary_genre": "Drama",
+      "score": 0.41125797776098094
+    },
+    {
+      "title_id": "TT-0019",
+      "title_name": "Ember Coast",
+      "primary_genre": "Drama",
+      "score": 0.4053733267438757
+    },
+    {
+      "title_id": "TT-0010",
+      "title_name": "Cold Harbour Clinic",
+      "primary_genre": "Drama",
+      "score": 0.39777259530397324
+    },
+    {
+      "title_id": "TT-0018",
+      "title_name": "Little Rivers",
+      "primary_genre": "Drama",
+      "score": 0.3944234213602751
+    }
+  ],
+  "latency_ms": 0.902
+}
